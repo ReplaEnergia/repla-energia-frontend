@@ -1,6 +1,6 @@
 import { MapPin, Phone, Mail, Instagram, Briefcase, Send } from "lucide-react";
 import { Link } from "react-router-dom";
-import logoRepla from "@/assets/logo-repla.png";
+import Logo from "./Logo";
 
 const Footer = () => {
   return (
@@ -10,11 +10,7 @@ const Footer = () => {
 
           {/* Logo and info */}
           <div className="flex flex-col items-center md:items-start gap-4">
-            <img
-              src={logoRepla}
-              alt="REPLA ENERGIA"
-              className="h-12 w-auto"
-            />
+            <Logo className="h-12 w-auto" sizes="86px" />
             <p className="text-secondary-foreground/60 text-sm text-center md:text-left">
               Soluções Elétricas e Fotovoltaicas
             </p>
@@ -63,7 +59,7 @@ const Footer = () => {
           <div className="flex flex-col items-center md:items-end gap-3">
             <div className="flex items-center gap-2 text-secondary-foreground/80">
               <MapPin className="w-4 h-4 text-primary" />
-              <span className="text-sm">Atendimento em Osasco, Barueri e Grande São Paulo</span>
+              <span className="text-sm">Atendimento no Centro de São Paulo</span>
             </div>
             <div className="flex items-center gap-2 text-secondary-foreground/80">
               <Phone className="w-4 h-4 text-primary" />
@@ -93,7 +89,7 @@ const Footer = () => {
 
         {/* Copyright */}
         <div className="text-center mt-8">
-          <p className="text-secondary-foreground/40 text-sm">
+          <p className="text-secondary-foreground/70 text-sm">
             © {new Date().getFullYear()} REPLA ENERGIA — Todos os direitos reservados
           </p>
         </div>

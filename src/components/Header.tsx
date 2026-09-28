@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Zap } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import logoRepla from "@/assets/logo-repla.png";
+import Logo from "./Logo";
 
 const navLinks = [
   { href: "#servicos", label: "Serviços" },
@@ -17,7 +17,7 @@ const Header = () => {
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -70,12 +70,10 @@ const Header = () => {
       <div className="container mx-auto px-4 py-3 flex items-center justify-between">
         {/* Logo */}
         <a href="/" onClick={scrollToTop} className="flex items-center gap-3 group">
-          <motion.img
-            src={logoRepla}
-            alt="REPLA ENERGIA"
-            className="h-10 md:h-14 w-auto"
-            whileHover={{ scale: 1.04 }}
-            transition={{ type: "spring", stiffness: 400 }}
+          <Logo
+            className="h-10 md:h-14 w-auto transition-transform duration-200 group-hover:scale-[1.04]"
+            sizes="(min-width: 768px) 100px, 72px"
+            priority
           />
         </a>
 

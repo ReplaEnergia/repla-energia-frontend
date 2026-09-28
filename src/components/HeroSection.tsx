@@ -1,26 +1,17 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { motion } from "framer-motion";
-import { Zap, Phone, Shield, Clock, Calendar, Camera, Star, MapPin } from "lucide-react";
+import { Zap, Phone, Shield, Clock, Calendar, Camera, MapPin } from "lucide-react";
 import { Button } from "./ui/button";
-import QuoteFormModal from "./QuoteFormModal";
-import logoRepla from "@/assets/logo-repla.png";
+import Logo from "./Logo";
 
-// Floating spark particles
+// O formulário só é baixado quando o usuário abre o modal
+const QuoteFormModal = lazy(() => import("./QuoteFormModal"));
+
+// Floating spark particles (animação em CSS: roda fora da main thread)
 const Spark = ({ x, y, delay }: { x: string; y: string; delay: number }) => (
-  <motion.div
-    className="absolute w-1 h-1 bg-primary rounded-full"
-    style={{ left: x, top: y }}
-    animate={{
-      y: [0, -80, -160],
-      opacity: [0, 1, 0],
-      scale: [0, 1.5, 0],
-    }}
-    transition={{
-      duration: 2.5,
-      delay,
-      repeat: Infinity,
-      ease: "easeOut",
-    }}
+  <div
+    className="absolute w-1 h-1 bg-primary rounded-full animate-spark"
+    style={{ left: x, top: y, animationDelay: `${delay}s` }}
   />
 );
 
@@ -38,11 +29,9 @@ const Orb = ({
   y: string;
   delay?: number;
 }) => (
-  <motion.div
-    className="absolute rounded-full blur-3xl pointer-events-none"
-    style={{ width: size, height: size, background: color, left: x, top: y }}
-    animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
-    transition={{ duration: 6, delay, repeat: Infinity, ease: "easeInOut" }}
+  <div
+    className="absolute rounded-full blur-3xl pointer-events-none animate-orb"
+    style={{ width: size, height: size, background: color, left: x, top: y, animationDelay: `${delay}s` }}
   />
 );
 
@@ -54,9 +43,6 @@ const sparks = [
 
 const HeroSection = () => {
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
-
-  const urgentWhatsappLink =
-    "https://wa.me/5511988271216?text=Ol%C3%A1!%20Preciso%20de%20um%20eletricista%20URGENTE!%20Vim%20pelo%20site%20da%20REPLA%20ENERGIA.";
 
   const scrollToWorks = () => {
     const element = document.getElementById("trabalhos");
@@ -96,16 +82,18 @@ const HeroSection = () => {
           <div className="max-w-4xl mx-auto text-center">
 
             {/* Logo */}
+            {/* Sem fade de opacidade: o logo é o elemento LCP e precisa pintar logo */}
             <motion.div
               className="flex justify-center mb-6"
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ y: -20 }}
+              animate={{ y: 0 }}
               transition={{ duration: 0.6, ease: "easeOut" }}
             >
-              <img
-                src={logoRepla}
+              <Logo
                 alt="REPLA ENERGIA - Soluções Elétricas e Fotovoltaicas"
                 className="h-36 md:h-40 w-auto drop-shadow-2xl"
+                sizes="(min-width: 768px) 287px, 258px"
+                priority
               />
             </motion.div>
 
@@ -118,7 +106,7 @@ const HeroSection = () => {
             >
               <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
               <Clock className="h-4 w-4 text-primary" />
-              <span className="text-sm font-medium text-white/90">Atendimento 24 horas — Grande São Paulo</span>
+              <span className="text-sm font-medium text-white/90">Atendimento 24 horas — Centro de São Paulo</span>
             </motion.div>
 
             {/* Main headline */}
@@ -143,7 +131,7 @@ const HeroSection = () => {
               transition={{ duration: 0.6, delay: 0.45 }}
             >
               Atendimento rápido, seguro e com preço justo em residências,
-              comércios e indústrias em Osasco, Barueri e toda a Grande SP.
+              comércios e indústrias no Centro de São Paulo.
             </motion.p>
 
             {/* Feature pills */}
@@ -156,7 +144,7 @@ const HeroSection = () => {
               {[
                 { icon: Zap, text: "Serviços Completos" },
                 { icon: Shield, text: "Garantia 12 Meses" },
-                { icon: MapPin, text: "Grande São Paulo" },
+                { icon: MapPin, text: "Centro de São Paulo" },
               ].map(({ icon: Icon, text }) => (
                 <div
                   key={text}
@@ -192,21 +180,11 @@ const HeroSection = () => {
 
             {/* CTA Buttons */}
             <motion.div
-              className="flex flex-col gap-4 justify-center items-center px-4"
+              className="flex flex-col gap-4 justify-center items-center px-4 mt-4"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.65 }}
             >
-              <motion.a
-                href={urgentWhatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto"
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.97 }}
-              >
-              </motion.a>
-
               <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
                 <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
                   <Button
@@ -240,10 +218,14 @@ const HeroSection = () => {
 
       </section>
 
-      <QuoteFormModal
-        isOpen={isQuoteModalOpen}
-        onClose={() => setIsQuoteModalOpen(false)}
-      />
+      {isQuoteModalOpen && (
+        <Suspense fallback={null}>
+          <QuoteFormModal
+            isOpen={isQuoteModalOpen}
+            onClose={() => setIsQuoteModalOpen(false)}
+          />
+        </Suspense>
+      )}
     </>
   );
 };

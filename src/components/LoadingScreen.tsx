@@ -1,7 +1,19 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import Lottie from "lottie-react";
-import electricAnimation from "@/assets/eletric.json";
+
+// lottie-react + a animação pesam ~250 KB: carregamos à parte para não
+// atrasar o JS principal do site
+const ElectricAnimation = lazy(async () => {
+  const [{ default: Lottie }, { default: animationData }] = await Promise.all([
+    import("lottie-react"),
+    import("@/assets/eletric.json"),
+  ]);
+  return {
+    default: () => (
+      <Lottie animationData={animationData} loop autoplay className="w-full h-full" />
+    ),
+  };
+});
 
 interface Props {
   onComplete: () => void;
@@ -58,12 +70,9 @@ const LoadingScreen = ({ onComplete }: Props) => {
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
-              <Lottie
-                animationData={electricAnimation}
-                loop
-                autoplay
-                className="w-full h-full"
-              />
+              <Suspense fallback={null}>
+                <ElectricAnimation />
+              </Suspense>
             </motion.div>
 
             {/* Brand */}

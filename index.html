@@ -2,21 +2,46 @@
 <html lang="pt-BR">
 
 <head>
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-N4BGXJZR');</script>
+  <!-- Google Tag Manager + Google Ads (gtag)
+       Os eventos entram no dataLayer na hora (nada se perde), mas os scripts do Google
+       (~300 KB de JS) só são baixados depois que a página carrega ou no primeiro toque/scroll,
+       para não competir com o site no celular. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-17945305796');
+
+    (function () {
+      var loaded = false;
+      var events = ['scroll', 'pointerdown', 'keydown', 'touchstart'];
+      function addScript(src) {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = src;
+        document.head.appendChild(s);
+      }
+      function loadTags() {
+        if (loaded) return;
+        loaded = true;
+        events.forEach(function (e) { window.removeEventListener(e, loadTags); });
+        addScript('https://www.googletagmanager.com/gtm.js?id=GTM-N4BGXJZR');
+        addScript('https://www.googletagmanager.com/gtag/js?id=AW-17945305796');
+      }
+      events.forEach(function (e) { window.addEventListener(e, loadTags, { once: true, passive: true }); });
+      window.addEventListener('load', function () { setTimeout(loadTags, 2500); });
+    })();
+  </script>
   <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>REPLA ENERGIA | Eletricista 24h - Osasco, Barueri e Grande SP</title>
+  <title>REPLA ENERGIA | Eletricista 24h no Centro de São Paulo</title>
   <meta name="description"
-    content="REPLA ENERGIA - Eletricista 24h na Grande São Paulo. Serviços elétricos, automação residencial e energia solar em Osasco, Barueri e região. Atendimento rápido e preço justo." />
+    content="REPLA ENERGIA - Eletricista 24h no Centro de São Paulo. Serviços elétricos, automação residencial e energia solar. Atendimento rápido e preço justo." />
   <meta name="author" content="REPLA ENERGIA" />
   <meta name="keywords"
-    content="eletricista, eletricista 24h, serviços elétricos, energia solar, automação residencial, Osasco, Barueri, Grande SP" />
+    content="eletricista, eletricista 24h, serviços elétricos, energia solar, automação residencial, eletricista centro SP, eletricista São Paulo centro" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0C1532" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -26,14 +51,43 @@
   <link rel="icon" type="image/png" href="/icon-32x32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/icon-180x180.png" sizes="180x180">
   <link rel="manifest" href="/site.webmanifest">
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17945305796"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
 
-    gtag('config', 'AW-17945305796');
+  <!-- Fontes: antes estavam num @import inválido dentro do CSS e nunca carregavam.
+       Carregamento assíncrono (preload + onload) para não bloquear a primeira pintura. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+    onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap">
+  </noscript>
+
+  <!-- Dados estruturados: ajudam o Google e agentes de IA a entender o negócio -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Electrician",
+    "name": "REPLA ENERGIA",
+    "description": "Eletricista 24h no Centro de São Paulo. Serviços elétricos, automação residencial e energia solar.",
+    "url": "https://www.replaenergia.com.br/",
+    "logo": "https://www.replaenergia.com.br/icon-512x512.png",
+    "image": "https://www.replaenergia.com.br/icon-512x512.png",
+    "telephone": "+55-11-98827-1216",
+    "email": "wromano.replaenergia.sp@outlook.com",
+    "areaServed": {
+      "@type": "Place",
+      "name": "Centro, São Paulo - SP"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "00:00",
+      "closes": "23:59"
+    },
+    "sameAs": ["https://www.instagram.com/repla_energia"]
+  }
   </script>
 </head>
 

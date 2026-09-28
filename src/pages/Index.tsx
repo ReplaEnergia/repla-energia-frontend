@@ -1,10 +1,9 @@
-import { lazy, Suspense, useCallback, useState } from "react";
+import { lazy, Suspense } from "react";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import SectionDivider from "@/components/SectionDivider";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import BackToTopButton from "@/components/BackToTopButton";
-import LoadingScreen from "@/components/LoadingScreen";
 
 // Tudo abaixo da dobra é carregado sob demanda: o JS inicial fica menor
 // e a página responde mais rápido no celular (TBT / INP)
@@ -23,22 +22,9 @@ const FeedbackSection = lazy(() => import("@/components/FeedbackSection"));
 const DARK = "hsl(225, 63%, 12%)";
 const LIGHT = "hsl(0, 0%, 100%)";
 
-// Só exibe o loading na primeira visita da sessão
-const shouldShowLoading = () => !sessionStorage.getItem("repla-loaded");
-
 const Index = () => {
-  const [loading, setLoading] = useState(shouldShowLoading);
-
-  const handleLoadingComplete = useCallback(() => {
-    sessionStorage.setItem("repla-loaded", "1");
-    setLoading(false);
-  }, []);
-
-  // A página é renderizada por baixo da tela de loading: assim o conteúdo
-  // (e o LCP) já está pronto quando o loading some, em vez de só começar depois
   return (
     <div className="min-h-screen scroll-smooth">
-      {loading && <LoadingScreen onComplete={handleLoadingComplete} />}
       <Header />
       <main>
         {/* 1. Hero (escuro) */}

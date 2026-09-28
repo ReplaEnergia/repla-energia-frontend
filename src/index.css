@@ -170,7 +170,43 @@
     50% { transform: scale(1.2); opacity: 0.5; }
   }
 
+  @keyframes hero-drop {
+    from { transform: translateY(-20px); }
+    to { transform: translateY(0); }
+  }
+
+  @keyframes header-in {
+    from { opacity: 0; transform: translateY(-80px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes hero-pop {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
   /* ─── Utility animation classes ─────────────────── */
+  /* Entrada do Hero (fill-mode "both": fica no estado inicial durante o delay) */
+  .animate-hero-in {
+    animation: slide-up 0.6s cubic-bezier(0.25, 0.4, 0.25, 1) both;
+  }
+
+  .animate-hero-fade {
+    animation: fade-in 0.5s ease-out both;
+  }
+
+  .animate-hero-pop {
+    animation: hero-pop 0.5s ease-out both;
+  }
+
+  .animate-header-in {
+    animation: header-in 0.5s cubic-bezier(0.25, 0.4, 0.25, 1) both;
+  }
+
+  .animate-hero-drop {
+    animation: hero-drop 0.6s ease-out both;
+  }
+
   .animate-spark {
     opacity: 0;
     animation: hero-spark 2.5s ease-out infinite both;

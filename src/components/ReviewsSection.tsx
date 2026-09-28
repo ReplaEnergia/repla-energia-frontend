@@ -68,6 +68,9 @@ const fallbackReviews: Review[] = [
   },
 ];
 
+// As fotos do Google vêm em 128px; pedimos 88px (2x o tamanho exibido de 44px)
+const avatarUrl = (url: string) => url.replace(/=s\d+(?=-|$)/, "=s88");
+
 const getInitials = (name: string): string => {
   const parts = name.split(" ");
   if (parts.length >= 2) {
@@ -243,8 +246,12 @@ const ReviewsSection = () => {
                         <div className="flex items-center gap-3 mb-4">
                           {review.profile_photo_url ? (
                             <img
-                              src={review.profile_photo_url}
+                              src={avatarUrl(review.profile_photo_url)}
                               alt={review.author_name}
+                              width={44}
+                              height={44}
+                              loading="lazy"
+                              decoding="async"
                               className="w-11 h-11 rounded-full object-cover ring-2 ring-primary/20"
                             />
                           ) : (
@@ -261,6 +268,10 @@ const ReviewsSection = () => {
                           <img
                             src="https://www.google.com/images/branding/googleg/1x/googleg_standard_color_128dp.png"
                             alt="Google"
+                            width={20}
+                            height={20}
+                            loading="lazy"
+                            decoding="async"
                             className="w-5 h-5 flex-shrink-0"
                           />
                         </div>

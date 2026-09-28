@@ -15,7 +15,7 @@ const Spark = ({ x, y, delay }: { x: string; y: string; delay: number }) => (
   />
 );
 
-// Animated orb
+// Animated orb (escondido no celular: blur grande animado custa caro para desenhar)
 const Orb = ({
   size,
   color,
@@ -30,7 +30,7 @@ const Orb = ({
   delay?: number;
 }) => (
   <div
-    className="absolute rounded-full blur-3xl pointer-events-none animate-orb"
+    className="absolute hidden md:block rounded-full blur-3xl pointer-events-none animate-orb"
     style={{ width: size, height: size, background: color, left: x, top: y, animationDelay: `${delay}s` }}
   />
 );
@@ -81,65 +81,53 @@ const HeroSection = () => {
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
 
-            {/* Logo */}
-            {/* Sem fade de opacidade: o logo é o elemento LCP e precisa pintar logo */}
-            <motion.div
-              className="flex justify-center mb-6"
-              initial={{ y: -20 }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-            >
+            {/* Animações de entrada em CSS: o Hero vem pré-renderizado no HTML e
+                anima assim que pinta, sem esperar o JavaScript */}
+            {/* Logo (sem fade de opacidade: é o elemento LCP e precisa pintar logo) */}
+            <div className="flex justify-center mb-6 animate-hero-drop">
               <Logo
                 alt="REPLA ENERGIA - Soluções Elétricas e Fotovoltaicas"
                 className="h-36 md:h-40 w-auto drop-shadow-2xl"
                 sizes="(min-width: 768px) 287px, 258px"
                 priority
               />
-            </motion.div>
+            </div>
 
             {/* Badge */}
-            <motion.div
-              className="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-6"
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
+            <div
+              className="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-6 animate-hero-pop"
+              style={{ animationDelay: "0.2s" }}
             >
               <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
               <Clock className="h-4 w-4 text-primary" />
               <span className="text-sm font-medium text-white/90">Atendimento 24 horas — Centro de São Paulo</span>
-            </motion.div>
+            </div>
 
             {/* Main headline */}
-            <motion.h1
-              className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight px-2"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.3, ease: [0.25, 0.4, 0.25, 1] }}
+            <h1
+              className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight px-2 animate-hero-in"
+              style={{ animationDelay: "0.3s", animationDuration: "0.7s" }}
             >
               Eletricista{" "}
               <span className="text-gradient-animated">24h</span>
               <br />
               <span className="text-white/90">que você pode</span>{" "}
               <span className="text-gradient-animated">confiar</span>
-            </motion.h1>
+            </h1>
 
             {/* Description */}
-            <motion.p
-              className="text-base md:text-lg lg:text-xl text-white/60 mb-8 max-w-2xl mx-auto px-2 leading-relaxed"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.45 }}
+            <p
+              className="text-base md:text-lg lg:text-xl text-white/60 mb-8 max-w-2xl mx-auto px-2 leading-relaxed animate-hero-in"
+              style={{ animationDelay: "0.45s" }}
             >
               Atendimento rápido, seguro e com preço justo em residências,
               comércios e indústrias no Centro de São Paulo.
-            </motion.p>
+            </p>
 
             {/* Feature pills */}
-            <motion.div
-              className="flex flex-wrap justify-center gap-3 mb-6"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.55 }}
+            <div
+              className="flex flex-wrap justify-center gap-3 mb-6 animate-hero-fade"
+              style={{ animationDelay: "0.55s" }}
             >
               {[
                 { icon: Zap, text: "Serviços Completos" },
@@ -154,14 +142,12 @@ const HeroSection = () => {
                   {text}
                 </div>
               ))}
-            </motion.div>
+            </div>
 
             {/* Phone Number Call Link */}
-            <motion.div
-              className=" flex justify-center w-full px-4"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.6 }}
+            <div
+              className="flex justify-center w-full px-4 animate-hero-in"
+              style={{ animationDelay: "0.6s" }}
             >
               <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="w-full sm:w-auto">
                 <Button
@@ -176,14 +162,12 @@ const HeroSection = () => {
                   </a>
                 </Button>
               </motion.div>
-            </motion.div>
+            </div>
 
             {/* CTA Buttons */}
-            <motion.div
-              className="flex flex-col gap-4 justify-center items-center px-4 mt-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.65 }}
+            <div
+              className="flex flex-col gap-4 justify-center items-center px-4 mt-4 animate-hero-in"
+              style={{ animationDelay: "0.65s" }}
             >
               <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
                 <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
@@ -210,7 +194,7 @@ const HeroSection = () => {
                   </Button>
                 </motion.div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
 

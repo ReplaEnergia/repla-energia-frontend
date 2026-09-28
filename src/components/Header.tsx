@@ -58,14 +58,12 @@ const Header = () => {
   };
 
   return (
-    <motion.header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${isScrolled
+    // Entrada em CSS (animate-header-in) para funcionar já no HTML pré-renderizado
+    <header
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 animate-header-in ${isScrolled
         ? "bg-[hsl(225_63%_12%/0.96)] backdrop-blur-xl shadow-[0_1px_0_hsl(38_92%_50%/0.15),0_8px_32px_hsl(0_0%_0%/0.3)]"
         : "bg-[hsl(225_63%_12%/0.6)] backdrop-blur-md border-b border-white/5"
         }`}
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, ease: [0.25, 0.4, 0.25, 1] }}
     >
       <div className="container mx-auto px-4 py-3 flex items-center justify-between">
         {/* Logo */}
@@ -163,7 +161,7 @@ const Header = () => {
           </motion.nav>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 };
 

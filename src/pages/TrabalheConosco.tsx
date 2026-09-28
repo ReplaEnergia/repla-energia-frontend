@@ -364,6 +364,7 @@ const TrabalheConosco = () => {
                       type="text"
                       id="tc-name"
                       name="name"
+                      maxLength={120}
                       required
                       value={formData.name}
                       onChange={handleChange}
@@ -383,6 +384,7 @@ const TrabalheConosco = () => {
                       type="email"
                       id="tc-email"
                       name="email"
+                      maxLength={254}
                       required
                       value={formData.email}
                       onChange={handleChange}
@@ -402,6 +404,7 @@ const TrabalheConosco = () => {
                       type="tel"
                       id="tc-phone"
                       name="phone"
+                      maxLength={30}
                       required
                       value={formData.phone}
                       onChange={handleChange}
@@ -495,6 +498,7 @@ const TrabalheConosco = () => {
                     <textarea
                       id="tc-message"
                       name="message"
+                      maxLength={5000}
                       rows={4}
                       value={formData.message}
                       onChange={handleChange}

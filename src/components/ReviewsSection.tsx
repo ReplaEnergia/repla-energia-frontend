@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/carousel";
 import { AnimatedSection } from "./AnimatedSection";
 import CounterAnimation from "./CounterAnimation";
+import { safeHttpsUrl } from "@/lib/utils";
 
 interface Review {
   author_name: string;
@@ -68,8 +69,9 @@ const fallbackReviews: Review[] = [
   },
 ];
 
-// As fotos do Google vêm em 128px; pedimos 88px (2x o tamanho exibido de 44px)
-const avatarUrl = (url: string) => url.replace(/=s\d+(?=-|$)/, "=s88");
+// As fotos do Google vêm em 128px; pedimos 88px (2x o tamanho exibido de 44px).
+// Só https: — os dados vêm da API/cache e não devem virar javascript: num href/src.
+const avatarUrl = (url: string) => safeHttpsUrl(url)?.replace(/=s\d+(?=-|$)/, "=s88");
 
 const getInitials = (name: string): string => {
   const parts = name.split(" ");
@@ -231,7 +233,7 @@ const ReviewsSection = () => {
                 displayReviews.map((review, index) => (
                   <CarouselItem key={index} className="pl-3 basis-[85%] sm:basis-1/2 lg:basis-1/3">
                     <a
-                      href={review.author_url || "#"}
+                      href={safeHttpsUrl(review.author_url) ?? "#"}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="block h-full"
@@ -244,7 +246,7 @@ const ReviewsSection = () => {
 
                         {/* Header with avatar */}
                         <div className="flex items-center gap-3 mb-4">
-                          {review.profile_photo_url ? (
+                          {avatarUrl(review.profile_photo_url) ? (
                             <img
                               src={avatarUrl(review.profile_photo_url)}
                               alt={review.author_name}

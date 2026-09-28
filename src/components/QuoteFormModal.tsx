@@ -55,7 +55,7 @@ const QuoteFormModal = ({ isOpen, onClose }: QuoteFormModalProps) => {
     const whatsappUrl = `https://wa.me/5511988271216?text=${encodedMessage}`;
 
     // Open WhatsApp
-    window.open(whatsappUrl, "_blank");
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 
     // Reset and close
     setTimeout(() => {

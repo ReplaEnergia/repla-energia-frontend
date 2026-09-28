@@ -5,7 +5,9 @@ import path from "path";
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
   server: {
-    host: "::",
+    // Só na própria máquina: o dev server do Vite 5 tem falhas conhecidas de leitura de arquivo.
+    // Para testar no celular pela rede, rode `npm run dev -- --host` só enquanto precisar.
+    host: "localhost",
     port: 8080,
     hmr: {
       overlay: false,

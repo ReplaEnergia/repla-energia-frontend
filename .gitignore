@@ -29,3 +29,8 @@ dist-ssr
 .agents
 .claude
 skills-lock.json
+
+# Variáveis de ambiente locais (use .env.example como modelo)
+.env
+.env.*
+!.env.example

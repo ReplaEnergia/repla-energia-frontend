@@ -112,7 +112,7 @@ const ReferralProgramSection = () => {
 
   const handleSubmitReferral = () => {
     const message = `*NOVA INDICAÇÃO - PROGRAMA INDIQUE E GANHE*\n\n*Código de Indicação:* ${referralCode}\n\n*INDICADOR:*\n*Nome:* ${formData.referrerName}\n*Telefone:* ${formData.referrerPhone}\n\n*INDICADO:*\n*Nome:* ${formData.referredName}\n*Telefone:* ${formData.referredPhone}\n*Serviço de Interesse:* ${formData.serviceType}`;
-    window.open(`https://wa.me/5511988271216?text=${encodeURIComponent(message)}`, "_blank");
+    window.open(`https://wa.me/5511988271216?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   };
 
   const handleCopyCode = () => {

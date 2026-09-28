@@ -162,6 +162,7 @@ const FeedbackWidget = () => {
                           value={feedback}
                           onChange={(e) => setFeedback(e.target.value)}
                           required
+                          maxLength={5000}
                           placeholder="Escreva sua sugestão aqui..."
                           className="flex-1 w-full px-4 py-3 rounded-xl bg-white/5 border border-primary/40 text-white placeholder:text-white/20 focus:outline-none  transition-all resize-none text-sm leading-relaxed"
                         />

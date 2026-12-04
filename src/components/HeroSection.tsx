@@ -2,7 +2,6 @@ import { lazy, Suspense, useState } from "react";
 import { motion } from "framer-motion";
 import { Zap, Phone, Shield, Clock, Calendar, Camera, MapPin } from "lucide-react";
 import { Button } from "./ui/button";
-import Logo from "./Logo";
 
 // O formulário só é baixado quando o usuário abre o modal
 const QuoteFormModal = lazy(() => import("./QuoteFormModal"));
@@ -83,37 +82,27 @@ const HeroSection = () => {
 
             {/* Animações de entrada em CSS: o Hero vem pré-renderizado no HTML e
                 anima assim que pinta, sem esperar o JavaScript */}
-            {/* Logo (sem fade de opacidade: é o elemento LCP e precisa pintar logo) */}
-            <div className="flex justify-center mb-6 animate-hero-drop">
-              <Logo
-                alt="REPLA ENERGIA - Soluções Elétricas e Fotovoltaicas"
-                className="h-36 md:h-40 w-auto drop-shadow-2xl"
-                sizes="(min-width: 768px) 287px, 258px"
-                priority
-              />
-            </div>
-
-            {/* Badge */}
-            <div
-              className="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-6 animate-hero-pop"
-              style={{ animationDelay: "0.2s" }}
-            >
-              <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-              <Clock className="h-4 w-4 text-primary" />
-              <span className="text-sm font-medium text-white/90">Atendimento 24 horas — Centro de São Paulo</span>
-            </div>
-
-            {/* Main headline */}
-            <h1
-              className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight px-2 animate-hero-in"
-              style={{ animationDelay: "0.3s", animationDuration: "0.7s" }}
-            >
+            {/* Main headline no topo, no lugar da logo (sem fade de opacidade:
+                é o elemento LCP e precisa pintar logo) */}
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight px-2 uppercase animate-hero-drop">
               Eletricista{" "}
               <span className="text-gradient-animated">24h</span>
               <br />
               <span className="text-white/90">que você pode</span>{" "}
               <span className="text-gradient-animated">confiar</span>
             </h1>
+
+            {/* Badge (abaixo do título; nowrap para não quebrar torto no mobile) */}
+            <div
+              className="inline-flex max-w-full items-center justify-center gap-2 glass rounded-full px-3 sm:px-4 py-2 mb-6 animate-hero-pop"
+              style={{ animationDelay: "0.2s" }}
+            >
+              <span className="w-2 h-2 shrink-0 rounded-full bg-green-400 animate-pulse" />
+              <Clock className="h-4 w-4 shrink-0 text-primary" />
+              <span className="text-xs sm:text-sm font-medium text-white/90 whitespace-nowrap">
+                Chegamos em até uma hora — toda SP
+              </span>
+            </div>
 
             {/* Description */}
             <p

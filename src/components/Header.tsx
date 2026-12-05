@@ -63,8 +63,10 @@ const Header = () => {
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 animate-header-in ${isMenuOpen
         ? "bg-[hsl(225_63%_12%)] border-b border-white/5"
         : isScrolled
-        ? "bg-[hsl(225_63%_12%/0.96)] backdrop-blur-xl shadow-[0_1px_0_hsl(38_92%_50%/0.15),0_8px_32px_hsl(0_0%_0%/0.3)]"
-        : "bg-[hsl(225_63%_12%/0.6)] backdrop-blur-md border-b border-white/5"
+        ? // Rolando: vidro translúcido, o conteúdo aparece borrado por trás
+          "bg-[hsl(225_63%_12%/0.75)] backdrop-blur-xl backdrop-saturate-150 shadow-[0_1px_0_hsl(0_0%_100%/0.06)]"
+        : // No topo: transparente, a hero aparece inteira por trás
+          "bg-transparent border-b border-transparent"
         }`}
     >
       <div className="container mx-auto px-4 py-3 flex items-center justify-between">

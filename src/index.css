@@ -448,3 +448,85 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ─── Botão WhatsApp do Hero (WhatsAppCta.tsx): fio de luz sutil girando na borda ─── */
+@property --comet-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes comet-spin {
+  to { --comet-angle: 360deg; }
+}
+
+.wa-cta__ring {
+  background:
+    conic-gradient(from var(--comet-angle), transparent 0 72%, rgb(74 222 128 / 0.9) 90%, #fff 95%, transparent 100%),
+    rgb(37 211 102 / 0.18);
+  animation: comet-spin 3s linear infinite;
+}
+
+/* halo bem leve acompanhando o fio de luz */
+.wa-cta__ring::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  z-index: -1;
+  border-radius: inherit;
+  background: inherit;
+  filter: blur(8px);
+  opacity: 0.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-cta__ring { animation: none; }
+}
+
+/* ─── Carrossel infinito das pílulas do Hero ─── */
+@keyframes hero-marquee {
+  to { transform: translateX(-50%); }
+}
+
+.hero-marquee {
+  /* bordas esfumaçadas: as pílulas somem suavemente nas laterais */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 38%, #000 62%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 38%, #000 62%, transparent);
+}
+
+/* desfoque de verdade nas laterais (fica mais forte quanto mais perto da borda) */
+.hero-marquee::before,
+.hero-marquee::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: 38%;
+  z-index: 1;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.hero-marquee::before {
+  left: 0;
+  -webkit-mask-image: linear-gradient(to right, #000, transparent);
+  mask-image: linear-gradient(to right, #000, transparent);
+}
+
+.hero-marquee::after {
+  right: 0;
+  -webkit-mask-image: linear-gradient(to left, #000, transparent);
+  mask-image: linear-gradient(to left, #000, transparent);
+}
+
+.hero-marquee__track {
+  animation: hero-marquee 22s linear infinite;
+}
+
+.hero-marquee:hover .hero-marquee__track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-marquee__track { animation: none; }
+}

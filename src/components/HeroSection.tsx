@@ -1,7 +1,8 @@
 import { lazy, Suspense, useState } from "react";
 import { motion } from "framer-motion";
-import { Zap, Phone, Shield, Clock, Calendar, Camera, MapPin } from "lucide-react";
+import { Zap, Shield, Calendar, Camera, MapPin } from "lucide-react";
 import { Button } from "./ui/button";
+import WhatsAppCta from "./WhatsAppCta";
 
 // O formulário só é baixado quando o usuário abre o modal
 const QuoteFormModal = lazy(() => import("./QuoteFormModal"));
@@ -40,6 +41,12 @@ const sparks = [
   { x: "50%", y: "88%" }, { x: "5%", y: "55%" }, { x: "92%", y: "60%" },
 ];
 
+const featurePills = [
+  { icon: Zap, text: "Serviços Completos" },
+  { icon: Shield, text: "Garantia 12 Meses" },
+  { icon: MapPin, text: "Centro de São Paulo" },
+];
+
 const HeroSection = () => {
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
 
@@ -50,10 +57,7 @@ const HeroSection = () => {
 
   return (
     <>
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 bg-[hsl(225_63%_12%)]">
-
-        {/* Grid pattern */}
-        <div className="absolute inset-0 bg-grid-pattern opacity-100 pointer-events-none" />
+      <section className="relative min-h-[100svh] md:min-h-screen flex flex-col md:flex-row md:items-center md:justify-center overflow-hidden pt-20 pb-[max(2rem,4svh)] md:pt-20 md:pb-0 bg-[hsl(225_63%_12%)]">
 
         {/* Gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[hsl(225_63%_12%)] pointer-events-none" />
@@ -70,103 +74,89 @@ const HeroSection = () => {
           ))}
         </div>
 
-        {/* Lightning watermark */}
-        <div className="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none opacity-[0.03]">
-          <svg viewBox="0 0 24 24" fill="currentColor" className="w-[500px] h-[500px] text-primary">
-            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-          </svg>
-        </div>
-
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
+        <div className="container mx-auto px-4 relative z-10 flex flex-1 flex-col md:flex-none">
+          <div className="max-w-4xl w-full mx-auto text-center flex flex-1 flex-col justify-center md:block">
 
             {/* Animações de entrada em CSS: o Hero vem pré-renderizado no HTML e
                 anima assim que pinta, sem esperar o JavaScript */}
             {/* Main headline no topo, no lugar da logo (sem fade de opacidade:
                 é o elemento LCP e precisa pintar logo) */}
-            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight px-2 uppercase animate-hero-drop">
+            {/* No celular quebra em 3 linhas para a fonte poder crescer (Michroma é larga) */}
+            <h1 className="font-energy text-[clamp(1.75rem,8.4vw,2.375rem)] sm:text-4xl md:text-5xl lg:text-6xl font-normal text-white mb-[clamp(1rem,3svh,2rem)] md:mb-6 leading-[1.2] sm:leading-snug px-2 relative -top-7 md:top-0 animate-hero-drop">
               Eletricista{" "}
               <span className="text-gradient-animated">24h</span>
               <br />
-              <span className="text-white/90">que você pode</span>{" "}
+              <span className="text-white/90">que você pode</span>
+              <br className="sm:hidden" />{" "}
               <span className="text-gradient-animated">confiar</span>
             </h1>
 
-            {/* Badge (abaixo do título; nowrap para não quebrar torto no mobile) */}
+            {/* WhatsApp: ícone rola da direita para a esquerda revelando o botão */}
+            <div className="flex justify-center mb-[clamp(0.75rem,2svh,1.25rem)] px-4">
+              <WhatsAppCta delay={0.5} />
+            </div>
+
+            {/* Tempo de chegada: frase com linhas de luz âmbar nas laterais (sem pílula) */}
             <div
-              className="inline-flex max-w-full items-center justify-center gap-2 glass rounded-full px-3 sm:px-4 py-2 mb-6 animate-hero-pop"
+              className="flex w-full max-w-md self-center items-center gap-3 py-1 mb-[clamp(0.75rem,2.5svh,1.5rem)] animate-hero-pop"
               style={{ animationDelay: "0.2s" }}
             >
-              <span className="w-2 h-2 shrink-0 rounded-full bg-green-400 animate-pulse" />
-              <Clock className="h-4 w-4 shrink-0 text-primary" />
-              <span className="text-xs sm:text-sm font-medium text-white/90 whitespace-nowrap">
-                Chegamos em até uma hora — toda SP
+              <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-r from-transparent to-primary" />
+              <span className="whitespace-nowrap text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-white/80">
+                Chegamos em até <span className="text-primary">1 hora</span> — SP
               </span>
+              <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-l from-transparent to-primary" />
             </div>
 
             {/* Description */}
             <p
-              className="text-base md:text-lg lg:text-xl text-white/60 mb-8 max-w-2xl mx-auto px-2 leading-relaxed animate-hero-in"
+              className="text-base md:text-lg lg:text-xl text-white/60 md:mb-8 max-w-2xl mx-auto px-2 leading-relaxed animate-hero-in"
               style={{ animationDelay: "0.45s" }}
             >
               Atendimento rápido, seguro e com preço justo em residências,
               comércios e indústrias no Centro de São Paulo.
             </p>
 
+            {/* Grupo de baixo: a distância cresce com a altura da tela, mas com limite;
+                o que sobra é dividido em cima e embaixo (conteúdo centralizado) */}
+            <div className="mt-[clamp(2rem,9svh,6rem)] md:mt-0">
             {/* Feature pills */}
+            {/* Carrossel infinito com as bordas esfumaçadas (animação em CSS, em index.css).
+                A lista é repetida: a faixa anda metade do próprio tamanho e recomeça sem emenda. */}
             <div
-              className="flex flex-wrap justify-center gap-3 mb-6 animate-hero-fade"
+              className="hero-marquee relative -mx-4 md:mx-auto md:max-w-2xl overflow-hidden mb-8 animate-hero-fade"
               style={{ animationDelay: "0.55s" }}
             >
-              {[
-                { icon: Zap, text: "Serviços Completos" },
-                { icon: Shield, text: "Garantia 12 Meses" },
-                { icon: MapPin, text: "Centro de São Paulo" },
-              ].map(({ icon: Icon, text }) => (
-                <div
-                  key={text}
-                  className="flex items-center gap-2 px-4 py-2 rounded-full glass text-white/80 text-sm"
-                >
-                  <Icon className="w-4 h-4 text-primary" />
-                  {text}
-                </div>
-              ))}
-            </div>
-
-            {/* Phone Number Call Link */}
-            <div
-              className="flex justify-center w-full px-4 animate-hero-in"
-              style={{ animationDelay: "0.6s" }}
-            >
-              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="w-full sm:w-auto">
-                <Button
-                  asChild
-                  variant="outline"
-                  size="lg"
-                  className="w-full sm:min-w-[300px] border-white/20 text-white/80 hover:bg-white/10 backdrop-blur-sm"
-                >
-                  <a href="tel:11988271216">
-                    <Phone className="h-5 w-5 text-primary animate-pulse" />
-                    (11) 98827-1216
-                  </a>
-                </Button>
-              </motion.div>
+              <div className="hero-marquee__track flex w-max py-1">
+                {[0, 1].map((copy) =>
+                  [...featurePills, ...featurePills].map(({ icon: Icon, text }, i) => (
+                    <div
+                      key={`${copy}-${i}`}
+                      aria-hidden={copy === 1 || i >= featurePills.length}
+                      className="mr-2 flex shrink-0 items-center gap-1.5 px-3 py-1 rounded-full glass text-white/75 text-xs whitespace-nowrap"
+                    >
+                      <Icon className="w-3.5 h-3.5 text-primary" />
+                      {text}
+                    </div>
+                  )),
+                )}
+              </div>
             </div>
 
             {/* CTA Buttons */}
             <div
-              className="flex flex-col gap-4 justify-center items-center px-4 mt-4 animate-hero-in"
+              className="flex flex-col gap-4 justify-center items-center px-4 animate-hero-in"
               style={{ animationDelay: "0.65s" }}
             >
-              <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+              <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
                 <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
                   <Button
                     variant="outline"
                     size="lg"
                     onClick={() => setIsQuoteModalOpen(true)}
-                    className="w-full sm:w-auto border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground backdrop-blur-sm"
+                    className="relative w-full sm:w-auto px-16 border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground backdrop-blur-sm"
                   >
-                    <Calendar className="h-5 w-5" />
+                    <Calendar className="absolute left-6 h-5 w-5" />
                     Solicitar Orçamento
                   </Button>
                 </motion.div>
@@ -176,13 +166,14 @@ const HeroSection = () => {
                     variant="outline"
                     size="lg"
                     onClick={scrollToWorks}
-                    className="w-full sm:w-auto border-white/20 text-white/80 hover:bg-white/10 backdrop-blur-sm"
+                    className="relative w-full sm:w-auto px-16 border-white/20 text-white/80 hover:bg-white/10 backdrop-blur-sm"
                   >
-                    <Camera className="h-5 w-5" />
+                    <Camera className="absolute left-6 h-5 w-5" />
                     Conheça Nossos Trabalhos
                   </Button>
                 </motion.div>
               </div>
+            </div>
             </div>
           </div>
         </div>

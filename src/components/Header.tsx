@@ -1,8 +1,12 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Zap } from "lucide-react";
+import { ChevronRight, Menu, X } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Logo from "./Logo";
+import WhatsAppIcon from "./WhatsAppIcon";
+
+const WHATSAPP_LINK =
+  "https://wa.me/5511988271216?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20REPLA%20ENERGIA%20e%20gostaria%20de%20um%20or%C3%A7amento.";
 
 const navLinks = [
   { href: "#servicos", label: "Serviços" },
@@ -60,7 +64,9 @@ const Header = () => {
   return (
     // Entrada em CSS (animate-header-in) para funcionar já no HTML pré-renderizado
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 animate-header-in ${isScrolled
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 animate-header-in ${isMenuOpen
+        ? "bg-[hsl(225_63%_12%)] border-b border-white/5"
+        : isScrolled
         ? "bg-[hsl(225_63%_12%/0.96)] backdrop-blur-xl shadow-[0_1px_0_hsl(38_92%_50%/0.15),0_8px_32px_hsl(0_0%_0%/0.3)]"
         : "bg-[hsl(225_63%_12%/0.6)] backdrop-blur-md border-b border-white/5"
         }`}
@@ -90,13 +96,14 @@ const Header = () => {
           ))}
 
           <motion.a
-            href="#contato"
-            onClick={(e) => scrollToSection(e, "#contato")}
+            href={WHATSAPP_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-primary text-black text-sm font-semibold px-5 py-2.5 rounded-xl transition-all"
             whileHover={{ scale: 1.05, boxShadow: "0 0 20px hsl(38 92% 50% / 0.5)" }}
             whileTap={{ scale: 0.96 }}
           >
-            <Zap className="w-4 h-4" />
+            <WhatsAppIcon className="w-4 h-4" />
             Fale Conosco
           </motion.a>
         </nav>
@@ -126,35 +133,38 @@ const Header = () => {
       <AnimatePresence>
         {isMenuOpen && (
           <motion.nav
-            className="md:hidden border-t border-white/10 bg-[hsl(225_63%_10%/0.98)] backdrop-blur-xl"
+            className="md:hidden overflow-hidden border-t border-white/5 bg-[hsl(225_63%_12%)] shadow-[0_16px_32px_hsl(0_0%_0%/0.35)]"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.25, 0.4, 0.25, 1] }}
           >
-            <div className="container mx-auto px-4 py-4 flex flex-col gap-1">
+            <div className="container mx-auto px-6 pt-2 pb-6 flex flex-col">
               {navLinks.map(({ href, label }, i) => (
                 <motion.a
                   key={href}
                   href={href}
                   onClick={(e) => scrollToSection(e, href)}
-                  className="text-white/70 hover:text-primary transition-colors font-medium py-3 px-3 rounded-xl hover:bg-white/5 text-sm"
+                  className="group flex items-center justify-between border-b border-white/5 py-4 text-[15px] font-medium text-white/80 transition-colors hover:text-primary"
                   initial={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.05 + 0.05 }}
                 >
                   {label}
+                  <ChevronRight className="h-4 w-4 text-white/25 transition-all group-hover:translate-x-0.5 group-hover:text-primary" />
                 </motion.a>
               ))}
               <motion.a
-                href="#contato"
-                onClick={(e) => scrollToSection(e, "#contato")}
-                className="btn-primary text-sm py-3 px-4 text-center mt-2 rounded-xl inline-flex items-center justify-center gap-2"
+                href={WHATSAPP_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsMenuOpen(false)}
+                className="relative mt-6 flex h-12 items-center justify-center rounded-lg border-2 border-primary/50 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
                 initial={{ opacity: 0, x: -16 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.25 }}
               >
-                <Zap className="w-4 h-4" />
+                <WhatsAppIcon className="absolute left-5 h-5 w-5" />
                 Fale Conosco
               </motion.a>
             </div>

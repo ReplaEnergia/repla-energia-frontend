@@ -18,6 +18,11 @@ export default {
   	},
   	extend: {
   		fontFamily: {
+  			energy: [
+  				'Michroma',
+  				'Poppins',
+  				'sans-serif'
+  			],
   			sans: [
   				'Inter',
   				'ui-sans-serif',

@@ -14,7 +14,6 @@ const ReviewsSection = lazy(() => import("@/components/ReviewsSection"));
 const EmergencySection = lazy(() => import("@/components/EmergencySection"));
 const QuoteSection = lazy(() => import("@/components/QuoteSection"));
 const ReferralProgramSection = lazy(() => import("@/components/ReferralProgramSection"));
-const CTASection = lazy(() => import("@/components/CTASection"));
 const Footer = lazy(() => import("@/components/Footer"));
 const FeedbackSection = lazy(() => import("@/components/FeedbackSection"));
 
@@ -64,9 +63,6 @@ const Index = () => {
 
         {/* 8. Indicação (escuro) */}
         <ReferralProgramSection />
-
-        {/* 9. CTA (escuro) */}
-        <CTASection />
         </Suspense>
       </main>
 

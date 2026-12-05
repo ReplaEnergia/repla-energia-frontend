@@ -70,13 +70,13 @@ const FeedbackWidget = () => {
     <>
       {/* Side tab */}
       <div
-        className="fixed left-0 top-1/2 -translate-y-1/2 z-50"
+        className="fixed left-0 top-[76px] z-30"
         style={{ writingMode: "vertical-rl", textOrientation: "mixed" } as React.CSSProperties}
       >
         <motion.button
           onClick={() => setIsOpen((v) => !v)}
           aria-label="Nos ajude a melhorar"
-          className="flex items-center gap-2 bg-primary text-black font-bold text-[11px] tracking-wide px-2.5 py-3 rounded-r-xl shadow-xl cursor-pointer hover:shadow-primary/30"
+          className="flex items-center gap-2 bg-primary text-black font-bold text-[11px] tracking-wide px-2.5 py-3 rounded-r-xl shadow-xl cursor-pointer hover:shadow-primary/30 opacity-50 hover:opacity-100 focus-visible:opacity-100 transition-opacity"
           whileHover={{ x: 3 }}
           whileTap={{ scale: 0.96 }}
           transition={{ duration: 0.18 }}

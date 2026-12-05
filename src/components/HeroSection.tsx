@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Zap, Shield, Calendar, Camera, MapPin } from "lucide-react";
 import { Button } from "./ui/button";
@@ -35,6 +35,48 @@ const Orb = ({
   />
 );
 
+// Vídeo de fundo, só no desktop (Pexels, uso livre). No celular nada é baixado:
+// a capa vem por CSS dentro de md: e o vídeo só recebe src quando a tela é >= 768px.
+const HERO_VIDEO = "/hero/eletricista.mp4";
+
+const HeroVideo = () => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const load = () => {
+      if (!desktop.matches || reduceMotion.matches || video.src) return;
+      video.src = HERO_VIDEO;
+      video.play().catch(() => {});
+    };
+    load();
+    desktop.addEventListener("change", load);
+    return () => desktop.removeEventListener("change", load);
+  }, []);
+
+  return (
+    <div aria-hidden="true" className="absolute inset-0 hidden md:block pointer-events-none">
+      <div className="absolute inset-0 bg-cover bg-center md:bg-[url('/hero/eletricista-poster.jpg')]" />
+      <video
+        ref={videoRef}
+        className="absolute inset-0 h-full w-full object-cover"
+        muted
+        loop
+        playsInline
+        preload="none"
+      />
+      {/* Escurecido azul da marca para o texto continuar legível */}
+      <div className="absolute inset-0 bg-[hsl(225_63%_12%/0.62)]" />
+      {/* Mais escuro atrás do texto (centro) e nas bordas de baixo, para emendar na próxima seção */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_50%_50%,hsl(225_63%_12%/0.45),transparent)]" />
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[hsl(225_63%_12%)]" />
+    </div>
+  );
+};
+
 const sparks = [
   { x: "10%", y: "70%" }, { x: "20%", y: "80%" }, { x: "35%", y: "75%" },
   { x: "65%", y: "72%" }, { x: "78%", y: "82%" }, { x: "88%", y: "68%" },
@@ -58,6 +100,8 @@ const HeroSection = () => {
   return (
     <>
       <section className="relative min-h-[100svh] md:min-h-screen flex flex-col md:flex-row md:items-center md:justify-center overflow-hidden pt-20 pb-[max(2rem,4svh)] md:pt-20 md:pb-0 bg-[hsl(225_63%_12%)]">
+
+        <HeroVideo />
 
         {/* Gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[hsl(225_63%_12%)] pointer-events-none" />
@@ -100,7 +144,7 @@ const HeroSection = () => {
 
             {/* Tempo de chegada: frase com linhas de luz âmbar nas laterais (sem pílula) */}
             <div
-              className="flex w-full max-w-md self-center items-center gap-3 py-1 mb-[clamp(0.75rem,2.5svh,1.5rem)] animate-hero-pop"
+              className="flex w-full max-w-md self-center md:mx-auto items-center gap-3 py-1 mb-[clamp(0.75rem,2.5svh,1.5rem)] animate-hero-pop"
               style={{ animationDelay: "0.2s" }}
             >
               <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-r from-transparent to-primary" />

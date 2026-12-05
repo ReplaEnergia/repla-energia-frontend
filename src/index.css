@@ -501,8 +501,25 @@
   opacity: 0.4;
 }
 
+/* Celular: faixa de luz que atravessa o botão verde a cada ~4s */
+.wa-cta__shine {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+  animation: wa-shine 4s ease-in-out 0.6s infinite;
+  pointer-events: none;
+}
+
+@keyframes wa-shine {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  45%, 100% { transform: translateX(300%) skewX(-20deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .wa-cta__ring { animation: none; }
+  .wa-cta__shine { display: none; }
 }
 
 /* ─── Carrossel infinito das pílulas do Hero ─── */

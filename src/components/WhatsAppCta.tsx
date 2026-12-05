@@ -82,14 +82,16 @@ const WhatsAppCta = ({ delay = 0.5 }: { delay?: number }) => {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chamar no WhatsApp"
-      className="wa-cta relative isolate flex w-full sm:w-auto rounded-full p-[1.5px]"
+      className={`wa-cta relative isolate flex w-full sm:w-auto rounded-full p-[1.5px] transition-shadow duration-700 ${
+        lit ? "max-md:shadow-[0_8px_24px_rgb(37_211_102/0.35)]" : ""
+      }`}
       whileHover={canHover ? { scale: 1.03 } : undefined}
       whileTap={canHover ? { scale: 0.97 } : undefined}
     >
       {/* Fio de luz na borda (acende depois que o botão termina de carregar) */}
       <motion.span
         aria-hidden="true"
-        className="wa-cta__ring absolute inset-0 rounded-full"
+        className="wa-cta__ring absolute inset-0 rounded-full max-md:hidden"
         initial={false}
         animate={{ opacity: lit ? 1 : 0 }}
         transition={{ duration: 0.8 }}
@@ -97,9 +99,12 @@ const WhatsAppCta = ({ delay = 0.5 }: { delay?: number }) => {
 
       {/* Corpo do botão: cresce da direita para a esquerda acompanhando o ícone */}
       <motion.span
-        className="relative flex h-[53px] w-full items-center justify-center overflow-hidden rounded-full bg-[hsl(225_63%_14%)] md:bg-transparent pl-[72px] pr-14 text-base font-bold text-white shadow-[inset_0_0_14px_rgb(37_211_102/0.2)]"
+        className="relative flex h-[53px] w-full items-center justify-center overflow-hidden rounded-full bg-[#25D366] md:bg-transparent pl-[72px] pr-14 text-base font-bold text-white md:shadow-[inset_0_0_14px_rgb(37_211_102/0.2)]"
         style={{ clipPath: bodyClip }}
       >
+        {/* Celular: brilho que atravessa o botão verde de tempos em tempos */}
+        {lit && <span aria-hidden="true" className="wa-cta__shine md:hidden" />}
+
         {/* Cópia invisível: dá a largura do botão e marca onde o texto para (centralizado) */}
         <span ref={slotRef} className="invisible whitespace-nowrap">Chamar no WhatsApp</span>
 
@@ -115,7 +120,7 @@ const WhatsAppCta = ({ delay = 0.5 }: { delay?: number }) => {
       {/* Ícone que rola da direita para a esquerda */}
       <motion.span
         aria-hidden="true"
-        className="absolute top-1/2 grid h-10 w-10 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_0_14px_rgb(37_211_102/0.55)]"
+        className="absolute top-1/2 grid h-10 w-10 place-items-center rounded-full bg-white/20 text-white md:bg-[#25D366] md:shadow-[0_0_14px_rgb(37_211_102/0.55)]"
         style={{ left: iconLeft, y: "-50%", rotate: iconRotate }}
       >
         <WhatsAppIcon className="h-6 w-6" />

@@ -59,12 +59,15 @@
   <!-- API de avaliações e galeria -->
   <link rel="preconnect" href="https://repla-energia-backend.vercel.app" crossorigin>
   <link rel="preload" as="style"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Michroma&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
     onload="this.onload=null;this.rel='stylesheet'">
   <noscript>
     <link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Michroma&display=swap">
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap">
   </noscript>
+  <!-- Michroma (fonte do título da hero = elemento LCP) servida pelo próprio site e
+       pré-carregada: chega junto com a página em vez de esperar o CSS do Google -->
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/michroma-latin.woff2" crossorigin>
 
   <!-- Dados estruturados: ajudam o Google e agentes de IA a entender o negócio -->
   <script type="application/ld+json">

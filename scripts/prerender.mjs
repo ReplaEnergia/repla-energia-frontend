@@ -18,6 +18,21 @@ if (!template.includes(placeholder)) {
   throw new Error(`prerender: ${placeholder} não encontrado em dist/index.html`);
 }
 
-fs.writeFileSync(indexPath, template.replace(placeholder, `<div id="root">${appHtml}</div>`));
+const prerendered = template.replace(placeholder, `<div id="root">${appHtml}</div>`);
+
+// CSS crítico: o que a primeira tela usa vai inline no <head> e o arquivo de CSS
+// completo passa a carregar sem bloquear a renderização (tira ~600 ms da LCP no celular)
+const { default: Beasties } = await import("beasties");
+const beasties = new Beasties({
+  path: path.join(root, "dist"),
+  publicPath: "/",
+  preload: "media", // <link media="print" onload="this.media='all'">, com <noscript> de reserva
+  pruneSource: false, // o arquivo completo continua íntegro para as outras rotas
+  reduceInlineStyles: false,
+  logLevel: "warn",
+});
+const withCriticalCss = await beasties.process(prerendered);
+
+fs.writeFileSync(indexPath, withCriticalCss);
 fs.rmSync(path.join(root, "dist-ssr"), { recursive: true, force: true });
 console.log(`prerender: home pré-renderizada (${(appHtml.length / 1024).toFixed(1)} KB de HTML)`);

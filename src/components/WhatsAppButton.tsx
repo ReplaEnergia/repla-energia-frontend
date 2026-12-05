@@ -13,9 +13,11 @@ const WhatsAppButton = () => {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Falar com a REPLA ENERGIA no WhatsApp"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocus={() => setHovered(true)}
+      // Hover só com mouse e foco só pelo teclado: no celular o toque disparava os
+      // dois e o rótulo ficava aberto (inclusive ao voltar do WhatsApp)
+      onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={(e) => e.currentTarget.matches(":focus-visible") && setHovered(true)}
       onBlur={() => setHovered(false)}
       // Positioned above BackToTopButton (bottom-36 → ~144px from bottom)
       className="fixed bottom-24 right-5 z-50 flex items-center gap-3 cursor-pointer"

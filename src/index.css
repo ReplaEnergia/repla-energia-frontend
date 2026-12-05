@@ -467,6 +467,17 @@
   animation: comet-spin 3s linear infinite;
 }
 
+/* Desktop: só a borda; o miolo é recortado para o botão ficar com fundo transparente
+   sobre o vídeo (no celular o botão mantém o fundo sólido) */
+@media (min-width: 768px) {
+  .wa-cta__ring {
+    padding: 1.5px;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+}
+
 /* halo bem leve acompanhando o fio de luz */
 .wa-cta__ring::before {
   content: "";

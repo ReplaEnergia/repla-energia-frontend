@@ -97,7 +97,7 @@ const WhatsAppCta = ({ delay = 0.5 }: { delay?: number }) => {
 
       {/* Corpo do botão: cresce da direita para a esquerda acompanhando o ícone */}
       <motion.span
-        className="relative flex h-[53px] w-full items-center justify-center overflow-hidden rounded-full bg-[hsl(225_63%_14%)] pl-[72px] pr-14 text-base font-bold text-white shadow-[inset_0_0_14px_rgb(37_211_102/0.2)]"
+        className="relative flex h-[53px] w-full items-center justify-center overflow-hidden rounded-full bg-[hsl(225_63%_14%)] md:bg-transparent pl-[72px] pr-14 text-base font-bold text-white shadow-[inset_0_0_14px_rgb(37_211_102/0.2)]"
         style={{ clipPath: bodyClip }}
       >
         {/* Cópia invisível: dá a largura do botão e marca onde o texto para (centralizado) */}

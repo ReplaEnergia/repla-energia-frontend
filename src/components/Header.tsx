@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronRight, Menu, X } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Logo from "./Logo";
+import { openFeedback } from "@/lib/feedback";
 
 const navLinks = [
   { href: "#servicos", label: "Serviços" },
@@ -92,6 +93,16 @@ const Header = () => {
               <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-primary transition-all duration-300 group-hover:w-full" />
             </a>
           ))}
+
+          {/* Feedback (no desktop substitui a aba lateral) */}
+          <button
+            type="button"
+            onClick={openFeedback}
+            className="relative text-white/70 hover:text-white transition-colors font-medium text-sm group"
+          >
+            Feedback
+            <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-primary transition-all duration-300 group-hover:w-full" />
+          </button>
         </nav>
 
         {/* Mobile Menu Button */}

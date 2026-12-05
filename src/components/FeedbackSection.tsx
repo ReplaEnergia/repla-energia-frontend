@@ -1,7 +1,9 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MessageSquareHeart, Send, CheckCircle2, X } from "lucide-react";
 import { toast } from "sonner";
+
+import { OPEN_FEEDBACK_EVENT } from "@/lib/feedback";
 
 const API_URL = import.meta.env.VITE_API_URL || "";
 
@@ -12,6 +14,12 @@ const FeedbackWidget = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    const open = () => setIsOpen(true);
+    window.addEventListener(OPEN_FEEDBACK_EVENT, open);
+    return () => window.removeEventListener(OPEN_FEEDBACK_EVENT, open);
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -68,9 +76,9 @@ const FeedbackWidget = () => {
 
   return (
     <>
-      {/* Side tab */}
+      {/* Side tab (só no celular; no desktop o feedback abre pelo header) */}
       <div
-        className="fixed left-0 top-[76px] z-30"
+        className="fixed left-0 top-[76px] z-30 md:hidden"
         style={{ writingMode: "vertical-rl", textOrientation: "mixed" } as React.CSSProperties}
       >
         <motion.button

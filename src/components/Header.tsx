@@ -3,10 +3,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronRight, Menu, X } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Logo from "./Logo";
-import WhatsAppIcon from "./WhatsAppIcon";
-
-const WHATSAPP_LINK =
-  "https://wa.me/5511988271216?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20REPLA%20ENERGIA%20e%20gostaria%20de%20um%20or%C3%A7amento.";
 
 const navLinks = [
   { href: "#servicos", label: "Serviços" },
@@ -94,18 +90,6 @@ const Header = () => {
               <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-primary transition-all duration-300 group-hover:w-full" />
             </a>
           ))}
-
-          <motion.a
-            href={WHATSAPP_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-primary text-black text-sm font-semibold px-5 py-2.5 rounded-xl transition-all"
-            whileHover={{ scale: 1.05, boxShadow: "0 0 20px hsl(38 92% 50% / 0.5)" }}
-            whileTap={{ scale: 0.96 }}
-          >
-            <WhatsAppIcon className="w-4 h-4" />
-            Fale Conosco
-          </motion.a>
         </nav>
 
         {/* Mobile Menu Button */}
@@ -154,19 +138,6 @@ const Header = () => {
                   <ChevronRight className="h-4 w-4 text-white/25 transition-all group-hover:translate-x-0.5 group-hover:text-primary" />
                 </motion.a>
               ))}
-              <motion.a
-                href={WHATSAPP_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setIsMenuOpen(false)}
-                className="relative mt-6 flex h-12 items-center justify-center rounded-lg border-2 border-primary/50 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
-                initial={{ opacity: 0, x: -16 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.25 }}
-              >
-                <WhatsAppIcon className="absolute left-5 h-5 w-5" />
-                Fale Conosco
-              </motion.a>
             </div>
           </motion.nav>
         )}

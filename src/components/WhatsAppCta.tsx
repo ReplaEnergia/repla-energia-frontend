@@ -23,6 +23,15 @@ const WhatsAppCta = ({ delay = 0.5 }: { delay?: number }) => {
   // 0 = só o ícone, à direita | 1 = botão completo
   const progress = useMotionValue(reduceMotion ? 1 : 0);
   const [lit, setLit] = useState(!!reduceMotion);
+  // Efeito de hover/toque só com mouse; no celular o botão fica parado
+  const [canHover, setCanHover] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const update = () => setCanHover(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   // Posição do texto centralizado, medida pela cópia invisível
   const slotRef = useRef<HTMLSpanElement>(null);
@@ -74,8 +83,8 @@ const WhatsAppCta = ({ delay = 0.5 }: { delay?: number }) => {
       rel="noopener noreferrer"
       aria-label="Chamar no WhatsApp"
       className="wa-cta relative isolate flex w-full sm:w-auto rounded-full p-[1.5px]"
-      whileHover={{ scale: 1.03 }}
-      whileTap={{ scale: 0.97 }}
+      whileHover={canHover ? { scale: 1.03 } : undefined}
+      whileTap={canHover ? { scale: 0.97 } : undefined}
     >
       {/* Fio de luz na borda (acende depois que o botão termina de carregar) */}
       <motion.span

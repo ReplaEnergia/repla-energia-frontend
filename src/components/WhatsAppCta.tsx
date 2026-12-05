@@ -99,7 +99,7 @@ const WhatsAppCta = ({ delay = 0.5 }: { delay?: number }) => {
 
       {/* Corpo do botão: cresce da direita para a esquerda acompanhando o ícone */}
       <motion.span
-        className="relative flex h-[53px] w-full items-center justify-center overflow-hidden rounded-full bg-[#25D366] md:bg-transparent pl-[72px] pr-14 text-base font-bold text-white md:shadow-[inset_0_0_14px_rgb(37_211_102/0.2)]"
+        className="relative flex h-[53px] w-full items-center justify-center overflow-hidden rounded-full bg-[#25D366] md:bg-transparent pl-[72px] pr-14 text-base font-bold text-[hsl(225_63%_12%)] md:text-white md:shadow-[inset_0_0_14px_rgb(37_211_102/0.2)]"
         style={{ clipPath: bodyClip }}
       >
         {/* Celular: brilho que atravessa o botão verde de tempos em tempos */}
@@ -120,7 +120,7 @@ const WhatsAppCta = ({ delay = 0.5 }: { delay?: number }) => {
       {/* Ícone que rola da direita para a esquerda */}
       <motion.span
         aria-hidden="true"
-        className="absolute top-1/2 grid h-10 w-10 place-items-center rounded-full bg-white/20 text-white md:bg-[#25D366] md:shadow-[0_0_14px_rgb(37_211_102/0.55)]"
+        className="absolute top-1/2 grid h-10 w-10 place-items-center rounded-full bg-[hsl(225_63%_12%)] text-[#25D366] md:bg-[#25D366] md:text-white md:shadow-[0_0_14px_rgb(37_211_102/0.55)]"
         style={{ left: iconLeft, y: "-50%", rotate: iconRotate }}
       >
         <WhatsAppIcon className="h-6 w-6" />

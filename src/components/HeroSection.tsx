@@ -81,8 +81,10 @@ const HeroSection = () => {
                 anima assim que pinta, sem esperar o JavaScript */}
             {/* Main headline no topo, no lugar da logo (sem fade de opacidade:
                 é o elemento LCP e precisa pintar logo) */}
-            {/* No celular quebra em 3 linhas para a fonte poder crescer (Michroma é larga) */}
-            <h1 className="font-energy text-[clamp(1.75rem,8.4vw,2.375rem)] sm:text-4xl md:text-5xl lg:text-6xl font-normal text-white mb-[clamp(1rem,3svh,2rem)] md:mb-6 leading-[1.2] sm:leading-snug px-2 relative -top-7 md:top-0 animate-hero-drop">
+            {/* No celular quebra em 3 linhas para a fonte poder crescer (Michroma é larga).
+                O título sobe até 28px, mas só em telas altas: em telas baixas ele entraria
+                por baixo do header fixo (a subida vai a zero em 688px de altura) */}
+            <h1 className="font-energy text-[clamp(1.75rem,8.4vw,2.375rem)] sm:text-4xl md:text-5xl lg:text-6xl font-normal text-white mb-[clamp(1rem,3svh,2rem)] md:mb-6 leading-[1.2] sm:leading-snug px-2 relative top-[calc(-1*clamp(0px,50svh_-_21.5rem,1.75rem))] md:top-0 animate-hero-drop">
               Eletricista{" "}
               <span className="text-gradient-animated">24h</span>
               <br />
